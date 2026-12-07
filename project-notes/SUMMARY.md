@@ -46,6 +46,11 @@ Full plan and checklist: [`../plan1.md`](../plan1.md)
   5. LLM assistant (key in Render env var `LLM_API_KEY`) → `backend/services/assistant.py`
 - After that, page JS files should call `/api/*` instead of reading `static/js/data.js`.
 
+### Deployment (done)
+- Pushed to GitHub `main` (commit credited to shanawazshareef2005).
+- Render Blueprint `rgia-aviation-safety` created from the repo, free plan, auto-deploys on every push to `main`.
+- **Live URL: https://rgia-aviation-safety.onrender.com**. All 7 pages and `/api/health` return 200.
+
 ### Notes for whoever continues
 - Local preview: `python app.py` → http://localhost:5000 (Python 3.11+; tested on 3.14 locally).
 - A `venv/` folder exists locally and is git-ignored.

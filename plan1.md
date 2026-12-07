@@ -132,8 +132,8 @@ Every page must: work on mobile (sidebar collapses), support light/dark theme, s
 - [x] About page
 - [x] Run locally, check every page (desktop + mobile, dark + light)
 - [x] Write project-notes/SUMMARY.md
-- [ ] Commit + push to GitHub
-- [ ] (User) connect repo to Render (New → Blueprint)
+- [x] Commit + push to GitHub
+- [x] Connect repo to Render (Blueprint, auto-deploy on push) → https://rgia-aviation-safety.onrender.com
 
 ### Later phases (not now)
 - Train RUL model on C-MAPSS (XGBoost / LSTM) and wire `/api/maintenance/predict-rul`
