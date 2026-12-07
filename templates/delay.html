@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Delay Forecast{% endblock %}
+{% block page_title %}Flight delay forecast{% endblock %}
+
+{% block content %}
+<p class="page-intro">Delay risk for departures from HYD, estimated from historical flight records, time of day, weather and airport congestion. The planned model is an XGBoost classifier with a regressor for expected minutes.</p>
+
+<div class="grid side-main">
+  <section class="panel">
+    <div class="panel-head"><h2>Check a flight</h2></div>
+    <form class="panel-body form-grid" id="delay-form">
+      <div class="field">
+        <label for="airline">Airline</label>
+        <select id="airline" class="input">
+          <option value="6E">IndiGo (6E)</option><option value="AI">Air India (AI)</option>
+          <option value="QP">Akasa Air (QP)</option><option value="SG">SpiceJet (SG)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dest">Destination</label>
+        <select id="dest" class="input">
+          <option value="DEL">Delhi (DEL)</option><option value="BOM">Mumbai (BOM)</option>
+          <option value="BLR">Bengaluru (BLR)</option><option value="MAA">Chennai (MAA)</option>
+          <option value="DXB">Dubai (DXB)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dep">Scheduled departure</label>
+        <input id="dep" type="time" class="input" value="18:40">
+      </div>
+      <div class="field">
+        <label for="day">Day</label>
+        <select id="day" class="input">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option>
+          <option selected>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="weather">Weather at HYD</label>
+        <select id="weather" class="input">
+          <option value="0">Clear</option><option value="1">Haze / low visibility</option>
+          <option value="2" selected>Thunderstorm forecast</option><option value="3">Heavy rain</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="inbound">Inbound aircraft delay (minutes)</label>
+        <input id="inbound" type="number" class="input" min="0" max="300" value="20">
+      </div>
+      <div class="full"><button class="btn primary" type="submit"><i data-lucide="activity" class="icon"></i>Predict delay</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Prediction</h2><div class="aside"><span class="pill" id="d-pill">–</span></div></div>
+    <div class="panel-body" style="display:grid;gap:22px">
+      <div style="display:flex;gap:36px;flex-wrap:wrap">
+        <div><div class="muted" style="font-size:13px">Chance of delay over 15 min</div><div class="num" style="font:600 52px/1 var(--font-display)" id="d-prob">–</div></div>
+        <div><div class="muted" style="font-size:13px">Expected delay</div><div class="num" style="font:600 52px/1 var(--font-display)" id="d-min">–</div></div>
+      </div>
+      <div>
+        <h3 style="font-size:17px;margin-bottom:12px">What drives this prediction</h3>
+        <div id="factors" style="display:grid;gap:12px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Upcoming departures</h2><div class="aside">Next 6 hours · highest risk first</div></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Flight</th><th>To</th><th>Sched.</th><th>Gate</th><th class="num">Delay risk</th><th class="num">Expected</th><th>Status</th></tr></thead>
+      <tbody id="dep-table"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/delay.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Ops Assistant{% endblock %}
+{% block page_title %}Ops assistant{% endblock %}
+
+{% block content %}
+<div class="grid main-side">
+  <section class="panel chat">
+    <div class="panel-head">
+      <h2>Ask about current alerts</h2>
+      <div class="aside"><span class="badge sim">Prototype answers</span></div>
+    </div>
+    <div class="chat-log" id="log" aria-live="polite"></div>
+    <form class="chat-input" id="chat-form">
+      <label class="sr-only" for="msg">Message</label>
+      <input id="msg" class="input" autocomplete="off" placeholder="Ask why an alert was raised, or what to do next">
+      <button class="btn primary" type="submit"><i data-lucide="send-horizontal" class="icon"></i>Send</button>
+    </form>
+  </section>
+
+  <div class="grid" style="align-content:start">
+    <section class="panel">
+      <div class="panel-head"><h2>Try asking</h2></div>
+      <div class="panel-body chips" id="chips">
+        <button class="chip">Summarise all open alerts</button>
+        <button class="chip">Why is bird risk high on 27R?</button>
+        <button class="chip">Which engine needs maintenance first?</button>
+        <button class="chip">Is the dent on VT-IXA serious?</button>
+        <button class="chip">Which flights will be delayed tonight?</button>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>How it answers</h2></div>
+      <div class="panel-body prose" style="font-size:14px">
+        <p>The assistant reads the latest outputs from the four detection and prediction models and explains them in plain language.</p>
+        <p>In this prototype the answers are pre-written. The live version will send the alert data to an LLM through the backend, with the API key kept on the server.</p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block libs %}
+<script src="{{ url_for('static', filename='js/data.js') }}"></script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

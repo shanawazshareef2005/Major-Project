@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Secrets
+.env
+
+# Large model weights (add via Git LFS or download script later)
+backend/models/*.pt
+backend/models/*.pkl
+backend/models/*.h5
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

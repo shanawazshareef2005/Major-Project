@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Damage Inspection{% endblock %}
+{% block page_title %}Aircraft damage inspection{% endblock %}
+
+{% block content %}
+<p class="page-intro">Walk-around photos of the aircraft skin are checked by a deep learning model that marks dents, scratches and missing rivets, so engineers can focus on the panels that need a closer look.</p>
+
+<div class="grid main-side">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Inspection image</h2>
+      <div class="aside"><span id="img-name" class="mono">sample_VT-IXA_fwd_lower.jpg</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Simulated fuselage panel photo"></svg>
+      <img id="upload-preview" alt="Uploaded inspection image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none">
+      <div class="overlay" id="overlay"></div>
+      <div class="scan-line"></div>
+    </div>
+    <div class="panel-body" style="display:grid;gap:14px">
+      <label class="dropzone" id="dropzone">
+        <input type="file" accept="image/*" id="file" hidden>
+        <i data-lucide="image-up" class="icon"></i>
+        <div><strong>Drop an aircraft photo</strong> or click to choose a file</div>
+        <div style="font-size:12.5px">JPG or PNG. Stays in your browser; nothing is uploaded in the prototype.</div>
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" id="run-btn"><i data-lucide="scan-search" class="icon"></i>Inspect image</button>
+        <button class="btn" id="reset-btn"><i data-lucide="rotate-ccw" class="icon"></i>Use sample image</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid" style="align-content:start">
+    <section class="panel">
+      <div class="panel-head"><h2>Result</h2><div class="aside"><span class="pill" id="sev-pill">Not inspected</span></div></div>
+      <div class="panel-body" style="display:grid;gap:14px">
+        <dl class="kv">
+          <dt>Aircraft</dt><dd>VT-IXA · A320neo</dd>
+          <dt>Area</dt><dd>Forward lower fuselage</dd>
+          <dt>Findings</dt><dd id="r-count">–</dd>
+          <dt>Model</dt><dd>YOLOv8-seg (planned)</dd>
+        </dl>
+        <div class="note"><i data-lucide="wrench" class="icon"></i><span id="r-advice">Run the inspection to see findings and a recommended action.</span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Findings</h2></div>
+      <ul class="feed" id="findings"><li style="display:block" class="muted">No findings yet</li></ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/damage.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Engine Health{% endblock %}
+{% block page_title %}Engine health &amp; remaining life{% endblock %}
+
+{% block content %}
+<p class="page-intro">Remaining Useful Life (RUL) is estimated from turbofan sensor histories in the style of the NASA C-MAPSS dataset. Engines with low RUL should be scheduled for maintenance before they become a safety risk.</p>
+
+<div class="grid side-main">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Engine</h2>
+      <div class="aside">
+        <label class="sr-only" for="engine-select">Select engine</label>
+        <select id="engine-select" class="input" style="width:auto"></select>
+      </div>
+    </div>
+    <div class="panel-body" style="display:grid;gap:20px">
+      <div class="gauge">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--surface-3)" stroke-width="14" stroke-linecap="round"/>
+          <path id="gauge-arc" d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .8s var(--ease-out), stroke .3s"/>
+        </svg>
+        <div class="gauge-readout">
+          <div class="value num" id="rul-value">–</div>
+          <div class="unit">cycles remaining</div>
+        </div>
+      </div>
+      <div style="text-align:center"><span class="pill" id="rul-status">–</span></div>
+      <dl class="kv" id="engine-kv"></dl>
+      <div class="note"><i data-lucide="info" class="icon"></i><span id="rul-advice"></span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Sensor trend</h2>
+      <div class="aside">
+        <div class="segmented" role="group" aria-label="Sensor" id="sensor-toggle">
+          <button aria-pressed="true" data-s="T50">LPT temp</button>
+          <button aria-pressed="false" data-s="P30">HPC pressure</button>
+          <button aria-pressed="false" data-s="Nf">Fan speed</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="chart-box" style="height:300px"><canvas id="sensor-chart" aria-label="Sensor reading over engine cycles"></canvas></div>
+    </div>
+    <div class="panel-head" style="border-top:1px solid var(--line)"><h2>Predicted vs actual RUL</h2><span class="muted" style="font-size:13px">Model check on test engines</span></div>
+    <div class="panel-body"><div class="chart-box sm"><canvas id="rul-chart" aria-label="Predicted against true RUL"></canvas></div></div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Fleet</h2><div class="aside">Sorted by remaining life</div></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Engine</th><th>Aircraft</th><th>Type</th><th class="num">Cycles flown</th><th class="num">RUL</th><th style="width:28%">Life used</th><th>Status</th></tr></thead>
+      <tbody id="fleet-table"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block libs %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/data.js') }}"></script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/maintenance.js') }}"></script>
+{% endblock %}
