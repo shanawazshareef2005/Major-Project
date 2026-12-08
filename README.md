@@ -1,30 +1,40 @@
-# RGIA Safety Ops — AI-Powered Aviation Safety & Airport Operations Intelligence
+# AI-Assisted Runway Hazard Detection System
 
-Prototype web app for Rajiv Gandhi International Airport (Hyderabad) that brings together:
+Student academic prototype with Hyderabad Rajiv Gandhi International Airport (RGIA) as the study context.
 
-1. **Predictive maintenance**: engine Remaining Useful Life from NASA C-MAPSS sensor data
-2. **Bird strike detection**: YOLO + SAHI on runway camera frames
-3. **Aircraft damage detection**: dents, scratches and missing rivets from images
-4. **Flight delay prediction**: XGBoost on historical flight and weather data
-5. **AI ops assistant**: an LLM that explains alerts in plain language
+## Main problem and scope
+The project explores how computer vision could flag potential runway hazards for human review. **Bird hazards are the core demonstration.** The website shows illustrated runway scenes, preset bounding boxes and example risk scores. YOLO with SAHI is the proposed detection approach. Foreign object debris and other runway hazards require additional data and validation and remain future scope.
 
-> Prototype built on public datasets and simulated scenarios. It has no access to RGIA's internal systems or CCTV.
+## Implementation status
+The Flask application and interactive frontend are implemented. Every AI service in `backend/services/` is a placeholder. No trained model, live CCTV feed, airport system or LLM is connected. Displayed counts, distances, confidence values and latency are examples, not experimental results.
+
+| Student-added extension | Current behaviour | Planned work |
+| --- | --- | --- |
+| Predictive maintenance | Preset RUL and synthetic sensor curves | NASA C-MAPSS training and evaluation |
+| Aircraft damage inspection | Preset findings on a sample illustration; uploads preview only | Train and evaluate an image detector |
+| Flight delay prediction | Browser heuristic and sample schedule | Historical flight data and ML validation |
+| Alert assistant | Keyword matching with pre-written answers | LLM explanations grounded in model outputs |
+
+The extensions support the broader student project but do not replace its runway-hazard problem statement. Public datasets are proposed inputs; completed training is not claimed. This demonstration is not for operational safety decisions.
 
 ## Run locally
-```
+```powershell
 python -m venv venv
-venv\Scripts\activate            # Windows  (source venv/bin/activate on macOS/Linux)
+venv\Scripts\activate
 pip install -r requirements.txt
-python app.py                    # http://localhost:5000
+python app.py
 ```
+Open http://localhost:5000.
 
-## Deploy on Render
-Push to GitHub, then in Render choose **New → Blueprint** and select this repo. `render.yaml` sets it up.
-To set it up by hand, create a Web Service with build command `pip install -r requirements.txt` and start command `gunicorn app:app`.
+## Deployment
+The repository includes `render.yaml` and a `Procfile`. Build with `pip install -r requirements.txt` and start with `gunicorn app:app`.
 
 ## Project layout
-- `app.py`: Flask entry point and page routes
-- `backend/api/routes.py`: `/api/*` stub endpoints
-- `backend/services/`: one module per AI feature (stubs for now)
-- `templates/`: Jinja pages · `static/`: CSS, JS and simulated data
-- `plan1.md`: full build plan · `project-notes/`: session summaries
+- `app.py`: page routes and navigation
+- `backend/api/routes.py`: placeholder JSON endpoints
+- `backend/services/`: planned model integration points
+- `templates/` and `static/`: interface and simulated examples
+- `plan1.md`: implementation plan
+
+## Evaluation still required
+Evaluate bird detection with precision, recall, mAP and false alerts on held-out images, including small objects and poor visibility. Measure latency on named hardware. Validate runway-zone calibration and assess the value of SAHI against a YOLO baseline. Report measured results only after those experiments are performed.

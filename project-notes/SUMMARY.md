@@ -55,3 +55,11 @@ Full plan and checklist: [`../plan1.md`](../plan1.md)
 - Local preview: `python app.py` → http://localhost:5000 (Python 3.11+; tested on 3.14 locally).
 - A `venv/` folder exists locally and is git-ignored.
 - To add a page, add one tuple to `PAGES` in `app.py` plus a template. The nav updates automatically.
+
+## Scope revision — 8 December 2026
+- Main problem statement: AI-Assisted Runway Hazard Detection System.
+- Runway bird hazards take priority in navigation and the dashboard.
+- Maintenance, aircraft damage, delays and the alert assistant are student extensions.
+- All displayed results are simulated; AI service integration remains pending.
+- Uploaded damage images receive preview only, with no preset detections overlaid.
+- The README and scope page distinguish implemented UI from proposed AI work.

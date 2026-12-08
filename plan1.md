@@ -1,6 +1,6 @@
-# Plan 1 — AI-Powered Aviation Safety & Airport Operations Intelligence System (RGIA prototype)
+# Plan — AI-Assisted Runway Hazard Detection System
 
-This file is the single source of truth for the prototype build. Any AI model or developer can pick up from here.
+The main project is runway hazard detection, with bird hazards as the core prototype. Maintenance, aircraft damage, delay forecasting and the alert assistant are student-added extensions.
 Progress notes for each work session go in `project-notes/` (NOT git-ignored).
 
 ---

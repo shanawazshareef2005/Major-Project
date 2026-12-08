@@ -1,48 +1,48 @@
 {% extends "base.html" %}
 {% block title %}Overview{% endblock %}
-{% block page_title %}Operations overview{% endblock %}
+{% block page_title %}Runway hazard overview{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 
 {% block content %}
-<p class="page-intro">Live picture of safety risks across RGIA: runway wildlife, engine health, aircraft damage and departure delays, combined into one alert stream.</p>
+<section class="project-hero"><div><span class="eyebrow">Main problem statement</span><h2>AI-Assisted Runway Hazard Detection System</h2><p>A student prototype for identifying potential runway hazards and presenting alerts for human review. Bird hazards form the core demonstration, with Hyderabad RGIA as the study context.</p></div><a class="btn primary" href="/bird-strike"><i data-lucide="scan-eye" class="icon"></i>Explore runway demo</a></section>
 
-<section class="status-strip" aria-label="Current status">
+<section class="status-strip" aria-label="Preset runway scenario">
   <div class="status-cell crit">
-    <span class="label"><i data-lucide="siren" class="icon"></i>Open alerts</span>
+    <span class="label"><i data-lucide="siren" class="icon"></i>Sample runway alerts</span>
     <span class="value num" id="kpi-alerts">–</span>
-    <span class="sub"><span id="kpi-crit">–</span> critical, need action now</span>
+    <span class="sub"><span id="kpi-crit">–</span> marked critical in this example</span>
   </div>
   <div class="status-cell warn">
     <span class="label"><i data-lucide="bird" class="icon"></i>Runway bird risk</span>
     <span class="value">High</span>
-    <span class="sub">27R approach · 14 birds tracked</span>
+    <span class="sub">Preset 27R approach scenario</span>
   </div>
   <div class="status-cell">
-    <span class="label"><i data-lucide="cog" class="icon"></i>Engines due for maintenance</span>
-    <span class="value num">2<small>of 6</small></span>
-    <span class="sub">RUL under 40 cycles</span>
+    <span class="label"><i data-lucide="cog" class="icon"></i>Demonstration scenes</span>
+    <span class="value num">3</span>
+    <span class="sub">Two runway views and one taxiway</span>
   </div>
   <div class="status-cell">
-    <span class="label"><i data-lucide="clock-alert" class="icon"></i>Departures at delay risk</span>
-    <span class="value num">11<small>of 74</small></span>
-    <span class="sub">Next 6 hours</span>
+    <span class="label"><i data-lucide="clock-alert" class="icon"></i>Student extensions</span>
+    <span class="value num">4</span>
+    <span class="sub">Maintenance, damage, delays, assistant</span>
   </div>
 </section>
 
 <div class="grid main-side">
   <section class="panel">
     <div class="panel-head">
-      <h2>Airfield</h2>
+      <h2>Runway study area</h2>
       <div class="aside"><span class="pill crit">Bird activity</span><span class="pill warn">Watch</span></div>
     </div>
-    <div id="map" class="map" role="img" aria-label="Map of RGIA runways with alert locations"></div>
+    <div id="map" class="map" role="img" aria-label="RGIA study map with approximate, simulated runway alert locations"></div>
   </section>
 
   <section class="panel">
     <div class="panel-head">
-      <h2>Alert stream</h2>
+      <h2>Sample runway alerts</h2>
       <div class="aside"><a href="/assistant">Ask the assistant</a></div>
     </div>
     <ul class="feed" id="feed"></ul>
@@ -51,15 +51,15 @@
 
 <div class="grid cols-2">
   <section class="panel">
-    <div class="panel-head"><h2>Alerts in the last 24 hours</h2></div>
+    <div class="panel-head"><h2>Illustrative bird alerts over 24 hours</h2></div>
     <div class="panel-body"><div class="chart-box"><canvas id="alerts-chart" aria-label="Alerts per hour by module"></canvas></div></div>
   </section>
   <section class="panel">
-    <div class="panel-head"><h2>Engine fleet by remaining life</h2><div class="aside"><a href="/maintenance">Details</a></div></div>
+    <div class="panel-head"><h2>Student-added extensions</h2><div class="aside"><a href="/about">Project scope</a></div></div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Engine</th><th>Aircraft</th><th class="num">RUL (cycles)</th><th>Status</th></tr></thead>
-        <tbody id="fleet"></tbody>
+        <thead><tr><th>Extension</th><th>Current demonstration</th></tr></thead>
+        <tbody><tr><td><a href="/maintenance">Engine health</a></td><td>Preset remaining-life values</td></tr><tr><td><a href="/damage">Damage inspection</a></td><td>Illustrated findings and image preview</td></tr><tr><td><a href="/delay">Delay forecast</a></td><td>Example calculation</td></tr><tr><td><a href="/assistant">Alert assistant</a></td><td>Pre-written explanations</td></tr></tbody>
       </table>
     </div>
   </section>

@@ -1,4 +1,4 @@
-"""Flask entry point for the RGIA Aviation Safety & Operations Intelligence prototype."""
+"""Flask entry point for the AI-Assisted Runway Hazard Detection System prototype."""
 import os
 
 from flask import Flask, render_template
@@ -11,11 +11,11 @@ app.register_blueprint(api_bp)
 PAGES = [
     # (url, endpoint, template, nav label, lucide icon)
     ("/", "dashboard", "dashboard.html", "Overview", "layout-dashboard"),
+    ("/bird-strike", "bird_strike", "bird_strike.html", "Runway Hazards", "bird"),
     ("/maintenance", "maintenance", "maintenance.html", "Engine Health", "cog"),
-    ("/bird-strike", "bird_strike", "bird_strike.html", "Bird Strike", "bird"),
     ("/damage", "damage", "damage.html", "Damage Inspection", "scan-search"),
     ("/delay", "delay", "delay.html", "Delay Forecast", "clock-alert"),
-    ("/assistant", "assistant", "assistant.html", "Ops Assistant", "message-square-text"),
+    ("/assistant", "assistant", "assistant.html", "Alert Assistant", "message-square-text"),
     ("/about", "about", "about.html", "About", "info"),
 ]
 

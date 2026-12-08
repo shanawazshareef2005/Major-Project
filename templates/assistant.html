@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Ops Assistant{% endblock %}
-{% block page_title %}Ops assistant{% endblock %}
+{% block title %}Alert Assistant{% endblock %}
+{% block page_title %}Alert assistant extension{% endblock %}
 
 {% block content %}
 <div class="grid main-side">
   <section class="panel chat">
     <div class="panel-head">
-      <h2>Ask about current alerts</h2>
+      <h2>Explore sample alert explanations</h2>
       <div class="aside"><span class="badge sim">Prototype answers</span></div>
     </div>
     <div class="chat-log" id="log" aria-live="polite"></div>
@@ -31,8 +31,8 @@
     <section class="panel">
       <div class="panel-head"><h2>How it answers</h2></div>
       <div class="panel-body prose" style="font-size:14px">
-        <p>The assistant reads the latest outputs from the four detection and prediction models and explains them in plain language.</p>
-        <p>In this prototype the answers are pre-written. The live version will send the alert data to an LLM through the backend, with the API key kept on the server.</p>
+        <p>Student extension: a planned LLM assistant would explain model outputs and their limitations. The current interface matches keywords to pre-written sample answers.</p>
+        <p>In this prototype the answers are pre-written. A future version would pass verified model outputs to an LLM through the backend. No LLM is connected today.</p>
       </div>
     </section>
   </div>

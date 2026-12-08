@@ -3,11 +3,11 @@
   const select = document.getElementById("engine-select");
   select.innerHTML = engines.map((e) => `<option value="${e.id}">#${e.id} · ${e.tail}</option>`).join("");
 
-  const status = (rul) => rul < 25 ? ["crit", "Ground soon"] : rul < 60 ? ["warn", "Plan maintenance"] : ["ok", "Healthy"];
+  const status = (rul) => rul < 25 ? ["crit", "Low sample RUL"] : rul < 60 ? ["warn", "Review example"] : ["ok", "Higher sample RUL"];
   const advice = (rul) => rul < 25
-    ? "Schedule a borescope inspection before the next rotation. Degradation is accelerating."
-    : rul < 60 ? "Add this engine to the next planned maintenance window."
-    : "No action needed. Keep monitoring with each flight cycle.";
+    ? "Low preset RUL illustrates a maintenance review flag. No engine diagnosis has been performed."
+    : rul < 60 ? "Example maintenance-review range. Values are simulated."
+    : "Higher preset RUL in this example. This is not an assessment of engine condition.";
 
   // simulated sensor degradation (exponential drift + noise), C-MAPSS style
   const sensors = {
@@ -43,7 +43,7 @@
       <dt>Aircraft</dt><dd>${e.tail}</dd>
       <dt>Engine type</dt><dd>${e.type}</dd>
       <dt>Cycles flown</dt><dd>${e.cycles}</dd>
-      <dt>Prediction interval</dt><dd>±${Math.max(4, Math.round(e.rul * 0.12))} cycles</dd>
+      <dt>Illustrative range</dt><dd>±${Math.max(4, Math.round(e.rul * 0.12))} cycles</dd>
       <dt>Model</dt><dd>XGBoost (planned)</dd>`;
     drawSensor();
   }
@@ -80,12 +80,12 @@
       type: "scatter",
       data: {
         datasets: [
-          { label: "Test engines", data: pts, backgroundColor: cssVar("--info"), pointRadius: 3 },
+          { label: "Synthetic examples", data: pts, backgroundColor: cssVar("--info"), pointRadius: 3 },
           { label: "Perfect prediction", type: "line", data: [{ x: 0, y: 0 }, { x: 150, y: 150 }], borderColor: cssVar("--faint"), borderDash: [5, 5], pointRadius: 0, borderWidth: 1 },
         ],
       },
       options: {
-        scales: { x: { title: { display: true, text: "True RUL" } }, y: { title: { display: true, text: "Predicted RUL" } } },
+        scales: { x: { title: { display: true, text: "Example reference RUL" } }, y: { title: { display: true, text: "Example estimated RUL" } } },
         plugins: { legend: { position: "bottom" } },
       },
     });

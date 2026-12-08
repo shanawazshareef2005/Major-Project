@@ -1,5 +1,6 @@
 (function () {
-  const { alerts, engines, runways, airport } = window.RGIA;
+  const { runways, airport } = window.RGIA;
+  const alerts = window.RGIA.alerts.filter((a) => a.module === "Runway Hazards");
   const open = alerts.filter((a) => a.sev !== "ok");
   document.getElementById("kpi-alerts").textContent = open.length;
   document.getElementById("kpi-crit").textContent = open.filter((a) => a.sev === "crit").length;
@@ -18,12 +19,6 @@
       </div>
     </li>`).join("");
 
-  // ---- fleet table
-  const status = (rul) => rul < 25 ? ["crit", "Ground soon"] : rul < 60 ? ["warn", "Plan maintenance"] : ["ok", "Healthy"];
-  document.getElementById("fleet").innerHTML = engines.map((e) => {
-    const [cls, txt] = status(e.rul);
-    return `<tr><td class="mono">#${e.id}</td><td>${e.tail}</td><td class="num">${e.rul}</td><td><span class="pill ${cls}">${txt}</span></td></tr>`;
-  }).join("");
   refreshIcons();
 
   // ---- map
@@ -51,7 +46,7 @@
   const rnd = seeded(42);
   const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
   const series = (scale) => hours.map((_, i) => Math.round(rnd() * scale * (i > 5 && i < 11 ? 2 : 1)));
-  const data = { bird: series(3), engine: series(1.2), damage: series(1), delay: series(2.2) };
+  const data = { bird: series(3) };
 
   let chart;
   const draw = () => {
@@ -61,10 +56,7 @@
       data: {
         labels: hours,
         datasets: [
-          { label: "Bird strike", data: data.bird, backgroundColor: cssVar("--crit") },
-          { label: "Delay", data: data.delay, backgroundColor: cssVar("--accent") },
-          { label: "Engine", data: data.engine, backgroundColor: cssVar("--info") },
-          { label: "Damage", data: data.damage, backgroundColor: cssVar("--warn") },
+          { label: "Simulated bird alerts", data: data.bird, backgroundColor: cssVar("--crit") },
         ],
       },
       options: {

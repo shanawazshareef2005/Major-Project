@@ -3,7 +3,7 @@
 {% block page_title %}Engine health &amp; remaining life{% endblock %}
 
 {% block content %}
-<p class="page-intro">Remaining Useful Life (RUL) is estimated from turbofan sensor histories in the style of the NASA C-MAPSS dataset. Engines with low RUL should be scheduled for maintenance before they become a safety risk.</p>
+<p class="page-intro">Student extension: predictive maintenance. This page demonstrates Remaining Useful Life (RUL) with preset values and synthetic sensor curves. NASA C-MAPSS and an XGBoost regressor are proposed for later training and evaluation.</p>
 
 <div class="grid side-main">
   <section class="panel">
@@ -45,7 +45,7 @@
     <div class="panel-body">
       <div class="chart-box" style="height:300px"><canvas id="sensor-chart" aria-label="Sensor reading over engine cycles"></canvas></div>
     </div>
-    <div class="panel-head" style="border-top:1px solid var(--line)"><h2>Predicted vs actual RUL</h2><span class="muted" style="font-size:13px">Model check on test engines</span></div>
+    <div class="panel-head" style="border-top:1px solid var(--line)"><h2>Illustrative RUL comparison</h2><span class="muted" style="font-size:13px">Synthetic points, not measured model performance</span></div>
     <div class="panel-body"><div class="chart-box sm"><canvas id="rul-chart" aria-label="Predicted against true RUL"></canvas></div></div>
   </section>
 </div>

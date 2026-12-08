@@ -3,7 +3,7 @@
 {% block page_title %}Aircraft damage inspection{% endblock %}
 
 {% block content %}
-<p class="page-intro">Walk-around photos of the aircraft skin are checked by a deep learning model that marks dents, scratches and missing rivets, so engineers can focus on the panels that need a closer look.</p>
+<p class="page-intro">Student extension: aircraft damage inspection. Explore preset findings on an illustrated aircraft panel. Uploaded images are previewed locally only; a trained damage model is not connected.</p>
 
 <div class="grid main-side">
   <section class="panel">
@@ -25,7 +25,7 @@
         <div style="font-size:12.5px">JPG or PNG. Stays in your browser; nothing is uploaded in the prototype.</div>
       </label>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn primary" id="run-btn"><i data-lucide="scan-search" class="icon"></i>Inspect image</button>
+        <button class="btn primary" id="run-btn"><i data-lucide="scan-search" class="icon"></i>Show sample findings</button>
         <button class="btn" id="reset-btn"><i data-lucide="rotate-ccw" class="icon"></i>Use sample image</button>
       </div>
     </div>
@@ -41,7 +41,7 @@
           <dt>Findings</dt><dd id="r-count">–</dd>
           <dt>Model</dt><dd>YOLOv8-seg (planned)</dd>
         </dl>
-        <div class="note"><i data-lucide="wrench" class="icon"></i><span id="r-advice">Run the inspection to see findings and a recommended action.</span></div>
+        <div class="note"><i data-lucide="wrench" class="icon"></i><span id="r-advice">Show the example findings for human review. This demonstration cannot assess airworthiness.</span></div>
       </div>
     </section>
     <section class="panel">

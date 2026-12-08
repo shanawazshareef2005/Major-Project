@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% endblock %} · RGIA Safety Ops</title>
-  <meta name="description" content="AI-powered aviation safety and airport operations intelligence prototype for Rajiv Gandhi International Airport, Hyderabad.">
+  <title>{% block title %}{% endblock %} · Runway Hazard Lab</title>
+  <meta name="description" content="AI-Assisted Runway Hazard Detection System: a student prototype using simulated bird-hazard scenarios, with RGIA Hyderabad as the study context.">
   <script>
     try { var t = localStorage.getItem("rgia-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -20,10 +20,12 @@
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <a class="brand" href="{{ url_for('dashboard') }}">
         <span class="brand-mark">HYD</span>
-        <span class="brand-text"><strong>RGIA Safety Ops</strong><span>Airport intelligence</span></span>
+        <span class="brand-text"><strong>Runway Hazard Lab</strong><span>Student research prototype</span></span>
       </a>
       <nav class="nav">
         {% for url, endpoint, template, label, icon in nav_pages %}
+          {% if endpoint == 'dashboard' %}<div class="nav-group">Core project</div>{% endif %}
+          {% if endpoint == 'maintenance' %}<div class="nav-sep"></div><div class="nav-group">Student extensions</div>{% endif %}
           {% if endpoint == 'about' %}<div class="nav-sep"></div>{% endif %}
           <a href="{{ url }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>
             <i data-lucide="{{ icon }}" class="icon"></i>{{ label }}
@@ -31,8 +33,8 @@
         {% endfor %}
       </nav>
       <div class="sidebar-foot">
-        <div class="station"><span class="live-dot"></span>VOHS · Hyderabad</div>
-        Prototype on public datasets and simulated scenarios
+        <div class="station">VOHS · Hyderabad study context</div>
+        Simulated scenarios. No airport connection.
       </div>
     </aside>
     <div class="scrim" data-close-nav></div>
@@ -51,6 +53,7 @@
       </header>
 
       <main class="content">
+        <div class="prototype-note"><i data-lucide="flask-conical" class="icon"></i><span><strong>Academic demonstration.</strong> All alerts and results are simulated. No trained models or airport feeds are connected.</span></div>
         {% block content %}{% endblock %}
       </main>
     </div>

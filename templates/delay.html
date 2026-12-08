@@ -3,7 +3,7 @@
 {% block page_title %}Flight delay forecast{% endblock %}
 
 {% block content %}
-<p class="page-intro">Delay risk for departures from HYD, estimated from historical flight records, time of day, weather and airport congestion. The planned model is an XGBoost classifier with a regressor for expected minutes.</p>
+<p class="page-intro">Student extension: flight delay prediction. This form uses a demonstration heuristic and sample departures, not airline data or a trained model. Historical flight and weather data with XGBoost are proposed for future work.</p>
 
 <div class="grid side-main">
   <section class="panel">
@@ -46,7 +46,7 @@
         <label for="inbound">Inbound aircraft delay (minutes)</label>
         <input id="inbound" type="number" class="input" min="0" max="300" value="20">
       </div>
-      <div class="full"><button class="btn primary" type="submit"><i data-lucide="activity" class="icon"></i>Predict delay</button></div>
+      <div class="full"><button class="btn primary" type="submit"><i data-lucide="activity" class="icon"></i>Calculate example</button></div>
     </form>
   </section>
 
@@ -66,7 +66,7 @@
 </div>
 
 <section class="panel">
-  <div class="panel-head"><h2>Upcoming departures</h2><div class="aside">Next 6 hours · highest risk first</div></div>
+  <div class="panel-head"><h2>Sample departures</h2><div class="aside">Illustrative schedule · highest example risk first</div></div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Flight</th><th>To</th><th>Sched.</th><th>Gate</th><th class="num">Delay risk</th><th class="num">Expected</th><th>Status</th></tr></thead>

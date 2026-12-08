@@ -10,11 +10,11 @@ window.RGIA = {
   ],
 
   alerts: [
-    { id: "A-1042", sev: "crit", module: "Bird Strike", title: "Flock of 14 birds near 27R approach", detail: "Black kites, est. 150–300 m from threshold, heading north-west", time: "09:42", zone: [17.2472, 78.4440] },
+    { id: "A-1042", sev: "crit", module: "Runway Hazards", title: "Flock of 14 birds near 27R approach", detail: "Black kites, est. 150–300 m from threshold, heading north-west", time: "09:42", zone: [17.2472, 78.4440] },
     { id: "A-1041", sev: "crit", module: "Engine Health", title: "Engine #34 RUL below 20 cycles", detail: "HPC outlet temperature and fan speed trending up", time: "09:31" },
     { id: "A-1040", sev: "warn", module: "Damage Inspection", title: "Possible dent on VT-IXA fuselage", detail: "Forward lower section, confidence 0.81", time: "09:18" },
     { id: "A-1039", sev: "warn", module: "Delay Forecast", title: "6E 6172 to DEL likely 35 min late", detail: "Inbound aircraft delayed, evening congestion", time: "09:05" },
-    { id: "A-1038", sev: "warn", module: "Bird Strike", title: "Single large bird on taxiway Bravo", detail: "Detected via SAHI slice, confidence 0.67", time: "08:47", zone: [17.2385, 78.4300] },
+    { id: "A-1038", sev: "warn", module: "Runway Hazards", title: "Single large bird on taxiway Bravo", detail: "Preset sliced-detection example, confidence 0.67", time: "08:47", zone: [17.2385, 78.4300] },
     { id: "A-1037", sev: "info", module: "Delay Forecast", title: "Thunderstorm risk after 16:00", detail: "Forecast may affect 11 departures", time: "08:30" },
     { id: "A-1036", sev: "ok", module: "Damage Inspection", title: "VT-ANL walk-around clear", detail: "No visible damage found in 42 images", time: "08:12" },
   ],

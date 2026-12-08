@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Bird Strike{% endblock %}
-{% block page_title %}Bird strike detection{% endblock %}
+{% block title %}Runway Hazards{% endblock %}
+{% block page_title %}Runway hazard demonstration{% endblock %}
 
 {% block content %}
-<p class="page-intro">Runway camera frames are scanned with YOLO. SAHI slices each frame into tiles so that small, distant birds are still found. Detections are mapped to runway zones to set a risk level.</p>
+<p class="page-intro">Core project: AI-Assisted Runway Hazard Detection System. Explore a simulated bird-hazard workflow using illustrated runway scenes. YOLO with SAHI is the proposed detection approach; debris and other runway hazards are future scope.</p>
 
 <div class="grid main-side">
   <section class="panel">
     <div class="panel-head">
-      <h2>Camera feed</h2>
+      <h2>Illustrated runway scenarios</h2>
       <div class="aside">
         <div class="segmented" role="group" aria-label="Camera" id="cam-toggle">
           <button aria-pressed="true" data-cam="0">27R approach</button>
@@ -21,18 +21,18 @@
       <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Simulated runway camera view"></svg>
       <div class="overlay" id="overlay"></div>
       <div class="scan-line"></div>
-      <div class="stage-hud"><span class="rec" id="cam-name">CAM-27R-01</span><span id="cam-meta">1920×1080 · 25 fps</span></div>
+      <div class="stage-hud"><span class="rec" id="cam-name">CAM-27R-01</span><span id="cam-meta">Illustration · no CCTV feed</span></div>
     </div>
     <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="btn primary" id="run-btn"><i data-lucide="scan-eye" class="icon"></i>Run detection</button>
-      <label class="btn" style="cursor:pointer"><input type="checkbox" id="sahi" checked style="accent-color:var(--accent)"> SAHI slicing</label>
-      <span class="muted" style="font-size:13px" id="run-meta">Simulated frame. Real model output appears here once connected.</span>
+      <button class="btn primary" id="run-btn"><i data-lucide="scan-eye" class="icon"></i>Run demonstration</button>
+      <label class="btn" style="cursor:pointer"><input type="checkbox" id="sahi" checked style="accent-color:var(--accent)"> Illustrate SAHI slicing</label>
+      <span class="muted" style="font-size:13px" id="run-meta">Preset boxes, distances and confidence scores. No image inference is performed.</span>
     </div>
   </section>
 
   <div class="grid" style="align-content:start">
     <section class="panel">
-      <div class="panel-head"><h2>Risk level</h2></div>
+      <div class="panel-head"><h2>Illustrative risk level</h2></div>
       <div class="panel-body" style="display:grid;gap:14px">
         <div style="display:flex;align-items:baseline;gap:12px">
           <span id="risk-word" style="font:600 44px/1 var(--font-display)">–</span>
@@ -43,9 +43,9 @@
           <dt>Birds detected</dt><dd id="r-count">–</dd>
           <dt>Closest to runway</dt><dd id="r-dist">–</dd>
           <dt>Avg. confidence</dt><dd id="r-conf">–</dd>
-          <dt>Inference time</dt><dd id="r-time">–</dd>
+          <dt>Example latency</dt><dd id="r-time">–</dd>
         </dl>
-        <div class="note"><i data-lucide="radio" class="icon"></i><span id="r-advice">Run detection to get a recommendation for ATC and the wildlife hazard team.</span></div>
+        <div class="note"><i data-lucide="radio" class="icon"></i><span id="r-advice">Run the example to see how a hazard could be flagged for human review.</span></div>
       </div>
     </section>
     <section class="panel">

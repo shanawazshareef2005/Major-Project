@@ -1,62 +1,28 @@
 {% extends "base.html" %}
-{% block title %}About{% endblock %}
-{% block page_title %}About this system{% endblock %}
-
+{% block title %}Project Scope{% endblock %}
+{% block page_title %}Project scope and implementation{% endblock %}
 {% block content %}
-<section class="panel">
-  <div class="panel-head"><h2>What it does</h2></div>
-  <div class="panel-body prose">
-    <p><strong>RGIA Safety Ops</strong> is an AI-based aviation safety and airport operations platform designed around Rajiv Gandhi International Airport, Hyderabad. It combines computer vision, machine learning and generative AI to find risks early and help airport staff decide what to do.</p>
-    <p>It covers four risks: birds near the runway, visible damage on aircraft, engine wear and departure delays. A language-model assistant explains the alerts in plain language.</p>
-  </div>
-</section>
-
-<section class="panel">
-  <div class="panel-head"><h2>How data moves through the system</h2></div>
-  <div class="pipeline">
-    <div class="stage-col">
-      <h3><i data-lucide="database" class="icon"></i>Collect</h3>
-      <ul><li>NASA C-MAPSS engine sensor data</li><li>Runway and wildlife images and videos</li><li>Aircraft surface damage images</li><li>Historical flight and weather records</li></ul>
-    </div>
-    <div class="stage-col">
-      <h3><i data-lucide="cpu" class="icon"></i>Analyse</h3>
-      <ul><li>YOLO + SAHI bird detection</li><li>YOLO damage detection</li><li>XGBoost RUL regression</li><li>XGBoost delay classifier</li></ul>
-    </div>
-    <div class="stage-col">
-      <h3><i data-lucide="siren" class="icon"></i>Alert</h3>
-      <ul><li>Risk scoring per runway zone</li><li>Maintenance thresholds on RUL</li><li>Severity: critical, warning, advisory</li><li>One alert stream for all modules</li></ul>
-    </div>
-    <div class="stage-col">
-      <h3><i data-lucide="message-square-text" class="icon"></i>Explain</h3>
-      <ul><li>The LLM summarises open alerts</li><li>Answers staff questions</li><li>Suggests next actions</li><li>Shown on this dashboard</li></ul>
-    </div>
-  </div>
-</section>
-
-<div class="grid cols-2">
-  <section class="panel">
-    <div class="panel-head"><h2>Technology</h2></div>
-    <div class="table-wrap">
-      <table>
-        <tbody>
-          <tr><td class="muted">Computer vision</td><td>YOLO, SAHI, OpenCV</td></tr>
-          <tr><td class="muted">Machine learning</td><td>scikit-learn, XGBoost</td></tr>
-          <tr><td class="muted">Deep learning</td><td>YOLO and other neural networks</td></tr>
-          <tr><td class="muted">Generative AI</td><td>LLM-based assistant</td></tr>
-          <tr><td class="muted">Backend</td><td>Python, Flask</td></tr>
-          <tr><td class="muted">Frontend</td><td>HTML, CSS, JavaScript, Chart.js, Leaflet, Lucide</td></tr>
-          <tr><td class="muted">Hosting</td><td>Render</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h2>Prototype limits</h2></div>
-    <div class="panel-body prose">
-      <p>This is an academic prototype. It uses <strong>public datasets and simulated airport scenarios</strong>. It has <strong>no access</strong> to RGIA's internal systems, CCTV feeds or flight operations data.</p>
-      <p>Aircraft registrations, flight numbers and alerts on these pages are examples. The model results shown are simulated until each model is trained and connected.</p>
-      <p>Not for operational use. Any safety decision must be made by qualified airport, ATC and engineering staff.</p>
-    </div>
-  </section>
-</div>
+<section class="panel"><div class="panel-head"><h2>AI-Assisted Runway Hazard Detection System</h2></div>
+<div class="panel-body prose"><p>The main problem is to help airport personnel identify potential hazards near runways and review alerts through a central interface. This student prototype uses Rajiv Gandhi International Airport, Hyderabad, as its study context.</p>
+<p><strong>Bird hazards are the core demonstration.</strong> Illustrated runway scenes show preset bounding boxes and a simple risk-scoring example. Detecting debris, vehicles or other hazards would require additional data, trained models and evaluation.</p></div></section>
+<section class="panel"><div class="panel-head"><h2>Proposed detection workflow</h2></div>
+<div class="pipeline">
+<div class="stage-col"><h3>Input</h3><p>Public or permissioned runway images and recorded video</p></div>
+<div class="stage-col"><h3>Detect</h3><p>YOLO with SAHI for small objects, after training and validation</p></div>
+<div class="stage-col"><h3>Flag</h3><p>Associate detections with calibrated runway zones and alert rules</p></div>
+<div class="stage-col"><h3>Review</h3><p>Present evidence for qualified staff to assess</p></div>
+</div></section>
+<section class="panel"><div class="panel-head"><h2>What is implemented</h2></div><div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>Current prototype</th><th>Proposed next step</th></tr></thead><tbody>
+<tr><td>Runway bird hazards — core</td><td>Illustrated scenes, preset boxes, example scoring</td><td>Train and evaluate YOLO with SAHI</td></tr>
+<tr><td>Engine health — extension</td><td>Preset RUL and synthetic sensor curves</td><td>Train on NASA C-MAPSS</td></tr>
+<tr><td>Damage inspection — extension</td><td>Sample findings and local image preview</td><td>Train a labelled-image detector</td></tr>
+<tr><td>Delay forecast — extension</td><td>Browser heuristic and sample schedule</td><td>Evaluate ML on historical flight data</td></tr>
+<tr><td>Alert assistant — extension</td><td>Pre-written answers selected by keywords</td><td>Ground LLM explanations in model outputs</td></tr>
+</tbody></table></div></section>
+<div class="grid cols-2"><section class="panel"><div class="panel-head"><h2>Technology</h2></div><div class="panel-body prose">
+<p><strong>Used now:</strong> Python, Flask, HTML, CSS, JavaScript, Chart.js and Leaflet.</p>
+<p><strong>Proposed for AI integration:</strong> YOLO, SAHI, OpenCV, scikit-learn, XGBoost and an LLM. Backend endpoints are placeholders.</p></div></section>
+<section class="panel"><div class="panel-head"><h2>Study limits</h2></div><div class="panel-body prose">
+<p>No connection to RGIA internal systems, CCTV, ATC or operational data. Map overlays are approximate illustrations.</p><p>No measured detection accuracy, inference speed or field validation is claimed. Public datasets are proposed inputs, not evidence of completed training.</p><p>All displayed aircraft, flights and alerts are examples. Operational decisions remain with qualified airport staff.</p></div></section></div>
 {% endblock %}

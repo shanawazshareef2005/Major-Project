@@ -48,6 +48,7 @@
       ${birds}`;
     document.getElementById("cam-name").textContent = c.name;
     overlay.innerHTML = "";
+    document.getElementById("r-advice").textContent = "Run the example to see how a hazard could be flagged for human review.";
     resetPanel();
   }
 
@@ -87,9 +88,9 @@
       document.getElementById("r-conf").textContent = found.length ? (found.reduce((s, b) => s + b.conf, 0) / found.length).toFixed(2) : "–";
       document.getElementById("r-time").textContent = useSahi ? "184 ms (12 slices)" : "38 ms";
       document.getElementById("r-advice").textContent = cls === "crit"
-        ? "Alert ATC: consider holding departures on this runway and dispatch the wildlife team to disperse the flock."
-        : cls === "warn" ? "Notify the wildlife hazard team and keep monitoring this zone."
-        : "No action needed. Continue routine monitoring.";
+        ? "Example alert: flag this zone for review by qualified airport and wildlife staff. The demonstration cannot determine runway safety."
+        : cls === "warn" ? "Example warning: highlight this zone for human review. These birds and distances are preset."
+        : "Low example score. This demonstration does not establish that a runway is clear.";
       document.getElementById("det-table").innerHTML = found.map((b, i) =>
         `<tr><td class="mono">${i + 1}</td><td>${b.cls}${b.sahi ? ' <span class="pill info">SAHI</span>' : ""}</td><td class="num">${b.conf.toFixed(2)}</td><td class="num">${b.dist} m</td></tr>`).join("")
         || `<tr><td colspan="4" class="muted">No birds found</td></tr>`;

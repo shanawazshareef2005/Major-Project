@@ -30,12 +30,19 @@
 
   function reset() {
     overlay.innerHTML = "";
+    document.getElementById("r-advice").textContent = "Sample illustration only. Uploaded images receive no analysis.";
     const pill = document.getElementById("sev-pill"); pill.className = "pill"; pill.textContent = "Not inspected";
     document.getElementById("r-count").textContent = "–";
     document.getElementById("findings").innerHTML = `<li style="display:block" class="muted">No findings yet</li>`;
   }
 
   function run() {
+    if (usingUpload) {
+      reset();
+      document.getElementById("sev-pill").textContent = "Preview only";
+      document.getElementById("r-advice").textContent = "No analysis performed on your image. Use the sample illustration to explore preset findings.";
+      return;
+    }
     const btn = document.getElementById("run-btn"), stage = document.getElementById("stage");
     btn.disabled = true; stage.classList.add("scanning"); overlay.innerHTML = "";
     setTimeout(() => {
@@ -46,7 +53,7 @@
       document.getElementById("r-count").textContent = `${findings.length} items`;
       document.getElementById("r-advice").textContent = usingUpload
         ? "Prototype shows sample findings for any uploaded image. The real model will analyse your photo."
-        : "Replace the missing fastener before next flight. Measure the dent depth against the Structural Repair Manual limits.";
+        : "Preset sample findings for the interface demonstration. An authorised engineer must inspect actual aircraft damage.";
       document.getElementById("findings").innerHTML = findings.map((f) => `
         <li>
           <span class="feed-icon ${f.sev}"><i data-lucide="${severityIcon[f.sev]}" class="icon"></i></span>
